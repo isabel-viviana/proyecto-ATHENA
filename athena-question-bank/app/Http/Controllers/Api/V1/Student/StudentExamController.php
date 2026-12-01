@@ -325,7 +325,7 @@ class StudentExamController extends Controller
                     'duration_minutes'  => $attempt->duration_minutes,
                     'started_at'        => $attempt->started_at->toIso8601String(),
                     'expires_at'        => $attempt->expires_at->toIso8601String(),
-                    'remaining_seconds' => max(0, $expiresAt->diffInSeconds($now)),
+                    'remaining_seconds' => max(0, (int) ($expiresAt->timestamp - $now->timestamp)),
                     'status'            => $attempt->status,
                 ],
                 'questions' => $formattedQuestions,

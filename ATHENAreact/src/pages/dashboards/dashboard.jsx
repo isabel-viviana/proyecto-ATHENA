@@ -74,11 +74,7 @@ const Dashboard = () => {
     const incorrectas = Number(summary.incorrect_count ?? resumen.total_incorrectas ?? 0);
     const omitidas = Number(summary.omitted_count ?? resumen.total_omitidas ?? 0);
 
-    const totalEvaluadasConOmitidas = correctas + incorrectas + omitidas;
-    const pctCorrectas =
-        totalEvaluadasConOmitidas > 0
-            ? Math.round((correctas / totalEvaluadasConOmitidas) * 100)
-            : 0;
+    const pctCorrectas = totalPreguntas > 0 ? porcentajeGlobal : 0;
     const totalTemasEvaluados = temasFuertes.length + temasDebiles.length;
     const pctTemasFuertes =
         totalTemasEvaluados > 0
